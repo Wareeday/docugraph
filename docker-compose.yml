@@ -1,0 +1,21 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes: ["qdrant_data:/qdrant/storage"]
+  ui:
+    build: .
+    env_file: .env
+    environment: { QDRANT_URL: "http://qdrant:6333" }
+    ports: ["8501:8501"]
+    volumes: ["./data:/app/data"]
+    depends_on: [qdrant]
+  api:
+    build: .
+    env_file: .env
+    environment: { QDRANT_URL: "http://qdrant:6333" }
+    command: uvicorn docugraph.api:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
+    depends_on: [qdrant]
+volumes:
+  qdrant_data:

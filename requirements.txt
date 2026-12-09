@@ -1,0 +1,13 @@
+pymupdf>=1.24
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+qdrant-client>=1.9
+fastembed>=0.3
+networkx>=3.2
+groq>=0.9
+streamlit>=1.40
+pillow>=10
+numpy>=1.26
+python-dotenv>=1.0
+# optional, better OCR for scans:  pip install paddleocr paddlepaddle   (then OCR_ENGINE=paddle)

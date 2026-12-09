@@ -1,0 +1,5 @@
+{"question": "What is the monthly fee under the agreement?", "gold_contains": "18,500", "gold_pages": [3]}
+{"question": "What is the uptime SLA?", "gold_contains": "99.9", "gold_pages": [3]}
+{"question": "How many days of notice does Northwind need to give to terminate, and which company guarantees Halcyon's obligations?", "gold_contains": "60", "gold_pages": [2, 3]}
+{"question": "Who is the parent company of the supplier named in the agreement?", "gold_contains": "Orion Holdings", "gold_pages": [2]}
+{"question": "What is the capital of France?", "gold_contains": "couldn't find", "gold_pages": []}
