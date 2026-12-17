@@ -1,6 +1,7 @@
 """REST API:  uvicorn docugraph.api:app --port 8000"""
 from __future__ import annotations
 
+import hmac
 import re
 import tempfile
 from functools import lru_cache
@@ -23,7 +24,9 @@ def engine() -> DocuGraph:
 
 def require_key(x_api_key: str | None = Header(default=None)) -> None:
     expected = get_settings().api_key
-    if expected and x_api_key != expected:
+    # Constant-time comparison: a plain != leaks how many leading
+    # characters matched through its timing.
+    if expected and not hmac.compare_digest(x_api_key or "", expected):
         raise HTTPException(401, "Invalid or missing X-API-Key")
 
 
